@@ -174,9 +174,12 @@
   .clist a{display:flex;justify-content:space-between;padding:18px 0;text-decoration:none;font-weight:700;letter-spacing:.06em}
   .clist a:hover{padding-left:10px;transition:padding .2s}
   .outro{display:grid;place-items:center;padding:110px 0 90px;background:var(--ink)}
-  .outro img{width:min(300px,62vw);height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6));animation:bob 6s ease-in-out infinite}
-  @keyframes bob{50%{transform:translateY(-10px) rotate(-2deg)}}
-  @media (prefers-reduced-motion:reduce){.outro img{animation:none}}
+  .outro-btn{position:relative;z-index:2;background:none;border:0;padding:0;cursor:pointer;transition:transform .15s;-webkit-tap-highlight-color:transparent}
+  .outro-btn:hover{transform:scale(1.03)}
+  .outro-btn:active{transform:scale(.94)}
+  .outro img{width:min(220px,50vw);height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
+  .notes{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+  .notes span{position:absolute;left:0;top:0;font-size:30px;line-height:1;will-change:transform,opacity;text-shadow:0 0 14px currentColor}
   footer{padding:30px 0;font-size:12px;color:var(--dim);border-top:1px solid var(--line)}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
@@ -340,8 +343,9 @@
 </section>
 
 <section class="outro" aria-label="Logo The Cads">
-  <img src="logo-big.png" alt="Logo The Cads" loading="lazy">
+  <button class="outro-btn" id="outro-btn" type="button" aria-label="The Cads"><img src="logo-big.png" alt="Logo The Cads" loading="lazy"></button>
 </section>
+<div class="notes" id="notes" aria-hidden="true"></div>
 
 <footer><div class="wrap"><span>© <span id="yr"></span> The Cads</span><span>Made loud in Medan</span></div></footer>
 
@@ -383,6 +387,27 @@
     if (e.key === "Escape") closeLb();
     if (e.key === "ArrowLeft") openLb(cur-1);
     if (e.key === "ArrowRight") openLb(cur+1);
+  });
+
+  const ob = document.getElementById("outro-btn"), notesEl = document.getElementById("notes");
+  const glyphs = ["♪","♫","♬","♩"], cols = ["#ffffff","#c55d22","#ece8df","#e07a3c"];
+  ob.addEventListener("click", () => {
+    const r = ob.getBoundingClientRect(), cx = r.left + r.width / 2 - 15, cy = r.top + r.height / 2 - 15;
+    const n = matchMedia("(prefers-reduced-motion: reduce)").matches ? 8 : 30;
+    for (let i = 0; i < n; i++) {
+      const el = document.createElement("span");
+      el.textContent = glyphs[i % 4];
+      el.style.color = cols[Math.floor(Math.random() * cols.length)];
+      notesEl.appendChild(el);
+      const a = Math.random() * Math.PI * 2, d = Math.max(innerWidth, innerHeight) * (.3 + Math.random() * .35);
+      const dx = Math.cos(a) * d, dy = Math.sin(a) * d, rot = (Math.random() - .5) * 140, sc = 2.2 + Math.random() * 2.8;
+      const anim = el.animate([
+        { transform: "translate(" + cx + "px," + cy + "px) scale(.3) rotate(0deg)", opacity: 0 },
+        { opacity: 1, offset: .15 },
+        { transform: "translate(" + (cx + dx) + "px," + (cy + dy) + "px) scale(" + sc + ") rotate(" + rot + "deg)", opacity: 0 }
+      ], { duration: 1200 + Math.random() * 900, delay: Math.random() * 180, easing: "cubic-bezier(.15,.7,.3,1)", fill: "both" });
+      anim.onfinish = () => el.remove();
+    }
   });
 
   const nav = document.getElementById("nav");
