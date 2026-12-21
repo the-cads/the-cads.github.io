@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cads — Official</title>
+<meta name="description" content="The Cads — band kampus. Profil, musik, galeri, jadwal manggung dan kontak booking.">
+<meta property="og:title" content="The Cads">
+<meta property="og:description" content="Profil, musik, galeri dan jadwal manggung The Cads.">
+<meta property="og:image" content="https://lh3.googleusercontent.com/d/1obArr0hYqcjh97pZeKq9jjARi_QeAzKj=w1200">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#07080b; --ink2:#0e1117; --line:#1d2330;
+    --bone:#ece8df; --dim:#8b93a3;
+    --volt:#2f7bff; --volt2:#7fb0ff; --hot:#ff3d2e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--bone);font-family:"Space Mono",monospace;font-size:15px;line-height:1.65;overflow-x:hidden}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  /* film grain */
+  body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:100;opacity:.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grain 1s steps(4) infinite}
+  @keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+  @media (prefers-reduced-motion:reduce){body::after{animation:none}}
+
+  .display{font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:.9}
+  .wrap{width:min(1200px,92vw);margin:0 auto}
+  .tag{display:inline-block;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--volt2)}
+  .tag::before{content:"// "}
+
+  /* nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+    padding:18px 4vw;background:linear-gradient(var(--ink),transparent);transition:background .3s}
+  nav.solid{background:rgba(7,8,11,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .logo{font-family:"Anton";font-size:26px;letter-spacing:.04em;text-decoration:none}
+  .logo span{color:var(--volt)}
+  .links{display:flex;gap:28px;list-style:none;font-size:13px;text-transform:uppercase;letter-spacing:.15em}
+  .links a{text-decoration:none;opacity:.75}
+  .links a:hover{opacity:1;color:var(--volt2)}
+  .burger{display:none;background:none;border:1px solid var(--line);color:var(--bone);font:inherit;padding:6px 12px;cursor:pointer}
+
+  /* hero */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.1) saturate(1.05)}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(7,8,11,.15) 30%,rgba(7,8,11,.95) 92%),
+               repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+  .hero-text{position:relative;z-index:2;padding-bottom:9vh}
+  .hero h1{font-size:clamp(88px,19vw,300px);margin-left:-.04em}
+  .hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--bone)}
+  .hero p{max-width:520px;margin-top:18px;color:var(--bone);opacity:.85}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+  .btn{display:inline-block;padding:13px 24px;font:700 13px "Space Mono";text-transform:uppercase;letter-spacing:.15em;
+    text-decoration:none;border:1.5px solid var(--bone);transition:all .2s}
+  .btn.fill{background:var(--volt);border-color:var(--volt)}
+  .btn:hover{transform:translate(-3px,-3px);box-shadow:3px 3px 0 var(--hot)}
+
+  .marquee{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;background:var(--ink2)}
+  .marquee div{display:inline-block;padding:14px 0;font-family:"Anton";font-size:22px;letter-spacing:.08em;animation:roll 28s linear infinite}
+  .marquee span{color:var(--volt);margin:0 22px}
+  @keyframes roll{to{transform:translateX(-50%)}}
+
+  section{padding:120px 0}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:54px;flex-wrap:wrap}
+  .head h2{font-size:clamp(54px,9vw,120px)}
+  .head .num{font-family:"Anton";font-size:20px;color:var(--dim)}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+  .about-grid img{aspect-ratio:4/5;object-fit:cover;width:100%;filter:grayscale(.2) contrast(1.1);border:1px solid var(--line)}
+  .about-grid .big{font-size:22px;line-height:1.5;margin-bottom:22px}
+  .about-grid .big b{color:var(--volt2)}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:30px}
+  .facts div{padding:18px 0}
+  .facts strong{display:block;font-family:"Anton";font-size:38px;color:var(--bone)}
+  .facts small{color:var(--dim);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+
+  /* members */
+  .members{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .member{position:relative;overflow:hidden;background:var(--ink2);border:1px solid var(--line);text-decoration:none}
+  .member img{aspect-ratio:3/4;object-fit:cover;width:100%;filter:grayscale(1) contrast(1.15);transition:filter .4s,transform .6s}
+  .member:hover img{filter:grayscale(0);transform:scale(1.04)}
+  .member .cap{padding:14px}
+  .member .role{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--volt2)}
+  .member .handle{font-family:"Anton";font-size:20px;letter-spacing:.02em;word-break:break-all}
+
+  /* music */
+  .music{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .embed{background:var(--ink2);border:1px solid var(--line);padding:22px}
+  .embed iframe{width:100%;border:0;border-radius:6px}
+  .placeholder{display:grid;place-items:center;text-align:center;min-height:240px;border:1.5px dashed var(--line);color:var(--dim);font-size:13px;padding:20px}
+  .placeholder b{display:block;font-family:"Anton";font-size:28px;color:var(--bone);letter-spacing:.04em;margin-bottom:6px}
+
+  /* gallery */
+  .gallery{columns:3 280px;column-gap:12px}
+  .gallery a{display:block;margin-bottom:12px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in}
+  .gallery img{width:100%;transition:transform .5s,filter .5s;filter:contrast(1.05)}
+  .gallery a:hover img{transform:scale(1.03);filter:contrast(1.15) saturate(1.15)}
+  .lightbox{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.94);display:none;place-items:center;padding:4vw}
+  .lightbox.on{display:grid}
+  .lightbox img{max-height:88vh;width:auto;border:1px solid var(--line)}
+  .lightbox button{position:absolute;top:20px;right:24px;background:none;border:1px solid var(--bone);color:var(--bone);font:700 14px "Space Mono";padding:8px 14px;cursor:pointer}
+  .lightbox .prev,.lightbox .next{top:50%;transform:translateY(-50%)}
+  .lightbox .prev{left:20px;right:auto}
+  .lightbox .next{right:20px}
+
+  /* gigs */
+  .gig{display:grid;grid-template-columns:150px 1fr auto;gap:24px;align-items:center;padding:26px 0;border-top:1px solid var(--line)}
+  .gig:last-child{border-bottom:1px solid var(--line)}
+  .gig .date{font-family:"Anton";font-size:40px;line-height:1}
+  .gig .date small{display:block;font-family:"Space Mono";font-size:12px;color:var(--dim);letter-spacing:.2em}
+  .gig h3{font-family:"Anton";font-size:28px;letter-spacing:.02em;font-weight:400}
+  .gig p{color:var(--dim);font-size:13px}
+  .gig .status{font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:8px 14px;border:1px solid var(--volt);color:var(--volt2)}
+  .gig.past{opacity:.45}
+  .gig.past .status{border-color:var(--dim);color:var(--dim)}
+
+  /* contact */
+  .contact{background:var(--volt);color:var(--ink)}
+  .contact .head h2{color:var(--ink)}
+  .contact .tag{color:var(--ink)}
+  .contact-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:end}
+  .contact-grid .big{font-family:"Anton";font-size:clamp(40px,6vw,76px);line-height:.95;text-transform:uppercase}
+  .clist{list-style:none}
+  .clist li{border-top:1.5px solid var(--ink)}
+  .clist a{display:flex;justify-content:space-between;padding:18px 0;text-decoration:none;font-weight:700;letter-spacing:.06em}
+  .clist a:hover{padding-left:10px;transition:padding .2s}
+  footer{padding:30px 0;font-size:12px;color:var(--dim);border-top:1px solid var(--line)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:900px){
+    .links{display:none;position:absolute;top:64px;right:4vw;flex-direction:column;gap:16px;background:var(--ink2);border:1px solid var(--line);padding:22px}
+    .links.open{display:flex}
+    .burger{display:block}
+    .about-grid,.music,.contact-grid{grid-template-columns:1fr}
+    .members{grid-template-columns:repeat(2,1fr)}
+    .gig{grid-template-columns:1fr;gap:8px}
+    section{padding:80px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#top" class="logo">THE CADS<span>.</span></a>
+  <button class="burger" id="burger" aria-label="Menu">MENU</button>
+  <ul class="links" id="links">
+    <li><a href="#about">Profil</a></li>
+    <li><a href="#members">Anggota</a></li>
+    <li><a href="#music">Musik</a></li>
+    <li><a href="#gallery">Galeri</a></li>
+    <li><a href="#gigs">Gigs</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <img src="https://lh3.googleusercontent.com/d/1obArr0hYqcjh97pZeKq9jjARi_QeAzKj=w2000" alt="The Cads di balik pagar kawat">
+  <div class="wrap hero-text">
+    <span class="tag">Band kampus · Medan</span>
+    <h1 class="display">The <em>Cads</em></h1>
+    <p>Lima orang, satu panggung, volume penuh. <!-- EDIT: ganti dengan tagline band --></p>
+    <div class="cta">
+      <a class="btn fill" href="#music">Dengarkan</a>
+      <a class="btn" href="#contact">Booking</a>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  THE CADS<span>✦</span>LIVE LOUD<span>✦</span>BAND KAMPUS<span>✦</span>@THE.CADSS<span>✦</span>THE CADS<span>✦</span>LIVE LOUD<span>✦</span>BAND KAMPUS<span>✦</span>@THE.CADSS<span>✦</span>
+  THE CADS<span>✦</span>LIVE LOUD<span>✦</span>BAND KAMPUS<span>✦</span>@THE.CADSS<span>✦</span>THE CADS<span>✦</span>LIVE LOUD<span>✦</span>BAND KAMPUS<span>✦</span>@THE.CADSS<span>✦</span>
+</div></div>
+
+<!-- PROFIL -->
+<section id="about">
+  <div class="wrap">
+    <div class="head reveal"><h2 class="display">Profil</h2><span class="num">01</span></div>
+    <div class="about-grid">
+      <div class="reveal">
+        <span class="tag">Siapa kami</span>
+        <!-- EDIT: tulis cerita band kalian di sini -->
+        <p class="big" style="margin-top:14px"><b>The Cads</b> adalah band kampus asal Medan yang lahir dari ruang latihan sempit, jam kuliah yang berantakan, dan keinginan untuk bikin suara yang jujur.</p>
+        <p>Ceritakan di sini bagaimana band ini terbentuk, genre dan pengaruh musik kalian, serta apa yang membuat penampilan The Cads beda dari yang lain.</p>
+        <div class="facts">
+          <div><strong>05</strong><small>Personel</small></div>
+          <div><strong>20XX</strong><small>Terbentuk</small></div>
+          <div><strong>MDN</strong><small>Basecamp</small></div>
+        </div>
+      </div>
+      <img class="reveal" src="https://lh3.googleusercontent.com/d/1qY0TXj4h7UX-h_6Avwl2zbW3vfJUCcpz=w1000" alt="The Cads" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ANGGOTA -->
+<section id="members" style="background:var(--ink2)">
+  <div class="wrap">
+    <div class="head reveal"><h2 class="display">Anggota</h2><span class="num">02</span></div>
+    <!-- EDIT: isi peran tiap anggota (Vokal, Gitar, Bass, Drum, Keyboard) dan ganti fotonya kalau perlu -->
+    <div class="members">
+      <a class="member reveal" href="https://www.instagram.com/theedarkestnight/" target="_blank" rel="noopener">
+        <img src="https://lh3.googleusercontent.com/d/1x6Bd1tXMNS1AXbXj6DujPBSusF2TJKiw=w600" alt="" loading="lazy">
+        <div class="cap"><div class="role">Peran</div><div class="handle">@theedarkestnight</div></div>
+      </a>
+      <a class="member reveal" href="https://www.instagram.com/izzhmfdtl/" target="_blank" rel="noopener">
+        <img src="https://lh3.googleusercontent.com/d/1E_IKg3fXl4LXNA66CHrex_2l37_YRXK6=w600" alt="" loading="lazy">
+        <div class="cap"><div class="role">Peran</div><div class="handle">@izzhmfdtl</div></div>
+      </a>
+      <a class="member reveal" href="https://www.instagram.com/a1wsrhn/" target="_blank" rel="noopener">
+        <img src="https://lh3.googleusercontent.com/d/1z9mZVcfwDDZBEgKTa2jMyxpNGGbejGpY=w600" alt="" loading="lazy">
+        <div class="cap"><div class="role">Peran</div><div class="handle">@a1wsrhn</div></div>
+      </a>
+      <a class="member reveal" href="https://www.instagram.com/fernart21/" target="_blank" rel="noopener">
+        <img src="https://lh3.googleusercontent.com/d/19t2FYz-gKfdLYB0IfyoDBDOlmU5D5MKU=w600" alt="" loading="lazy">
+        <div class="cap"><div class="role">Peran</div><div class="handle">@fernart21</div></div>
+      </a>
+      <a class="member reveal" href="https://www.instagram.com/clrsabell/" target="_blank" rel="noopener">
+        <img src="https://lh3.googleusercontent.com/d/1sDwCONt6_iTClEQrv_H6CPGjJJ78F1u9=w600" alt="" loading="lazy">
+        <div class="cap"><div class="role">Peran</div><div class="handle">@clrsabell</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIK -->
+<section id="music">
+  <div class="wrap">
+    <div class="head reveal"><h2 class="display">Musik</h2><span class="num">03</span></div>
+    <div class="music">
+      <div class="embed reveal">
+        <span class="tag">Spotify</span>
+        <!-- EDIT: hapus div placeholder ini dan tempel kode embed Spotify, contoh:
+        <iframe src="https://open.spotify.com/embed/artist/ID_ARTIS" height="352" loading="lazy" allow="encrypted-media"></iframe> -->
+        <div class="placeholder" style="margin-top:14px"><div><b>Segera rilis</b>Tempel embed Spotify di sini</div></div>
+      </div>
+      <div class="embed reveal">
+        <span class="tag">YouTube / Live session</span>
+        <!-- EDIT: ganti dengan embed YouTube, contoh:
+        <iframe src="https://www.youtube.com/embed/ID_VIDEO" height="315" allowfullscreen loading="lazy"></iframe> -->
+        <div class="placeholder" style="margin-top:14px"><div><b>Live session</b>Tempel embed YouTube di sini</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section id="gallery" style="background:var(--ink2)">
+  <div class="wrap">
+    <div class="head reveal"><h2 class="display">Galeri</h2><span class="num">04</span></div>
+    <div class="gallery" id="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- GIGS -->
+<section id="gigs">
+  <div class="wrap">
+    <div class="head reveal"><h2 class="display">Gigs</h2><span class="num">05</span></div>
+    <!-- EDIT: ganti tanggal, nama acara dan lokasi. Tambah class "past" untuk gig yang sudah lewat -->
+    <div class="gig reveal">
+      <div class="date">DD.MM<small>2027</small></div>
+      <div><h3>Nama Acara</h3><p>Lokasi, Medan</p></div>
+      <span class="status">Segera</span>
+    </div>
+    <div class="gig reveal">
+      <div class="date">DD.MM<small>2027</small></div>
+      <div><h3>Nama Acara</h3><p>Lokasi, Medan</p></div>
+      <span class="status">Segera</span>
+    </div>
+    <div class="gig past reveal">
+      <div class="date">DD.MM<small>2026</small></div>
+      <div><h3>Gig Sebelumnya</h3><p>Lokasi, Medan</p></div>
+      <span class="status">Selesai</span>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="head"><h2 class="display">Kontak</h2><span class="num" style="color:var(--ink)">06</span></div>
+    <div class="contact-grid">
+      <p class="big">Mau The Cads main di acaramu? Hubungi kami.</p>
+      <ul class="clist">
+        <li><a href="https://wa.me/6283100237676" target="_blank" rel="noopener"><span>WhatsApp booking</span><span>↗</span></a></li>
+        <li><a href="https://www.instagram.com/l.frhna/" target="_blank" rel="noopener"><span>Contact person · @l.frhna</span><span>↗</span></a></li>
+        <li><a href="https://www.instagram.com/the.cadss/" target="_blank" rel="noopener"><span>Instagram · @the.cadss</span><span>↗</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> The Cads</span><span>Made loud in Medan</span></div></footer>
+
+<div class="lightbox" id="lb" role="dialog" aria-modal="true">
+  <button id="lb-close">Tutup ✕</button>
+  <button class="prev" id="lb-prev">←</button>
+  <img id="lb-img" alt="">
+  <button class="next" id="lb-next">→</button>
+</div>
+
+<script>
+  // Foto galeri: ID file dari folder Google Drive (folder harus "siapa saja yang memiliki link")
+  const photos = [
+    "1atq5ZBMSNjj9P8Qtks9TbtHoBawselYT","1PTDBTusYzmK41EoEPFum_7HwsqZq9ioQ","16p1dlQ8DKgIut8hJaDa6QWhRAWmPhuDP",
+    "1w8XgZgeGo6OPSac74ZRvMnh5mPZVuM8x","1orGkxje81uvn4CRZoPXRyKtwzwnoERt0","1ewx_hvkRawYyZteqen1Y_2MYdGxocOao",
+    "1PKAzZepymmJxKQH6E8zE0CvZs06mHknG","1QF-YiRFPDZzN_WuBiFm-ee35dVNIMJHI","1B5FW9mDBwBmalrxvW9L0BAGSRmFDWh8J",
+    "1Lw38r6sLqaCpt4t8NW39eMktSg0GPufw","1NGDzbTGBhEUfY4oahjn3vSaRYssa5wHd","1evW9eHMoLg7aDqnp6C1Y1Iq4MEQWmXbb",
+    "1Guq31nrsGmzlhcdjFEzzsK5f63GT3kvh","1fPd5Dkd2bunppZ1uivKBBn3wZ4wXIIHm","1uGD4PaN-LuS4aTGJ6_77nB30x1T7aN82"
+  ];
+  const src = (id,w) => `https://lh3.googleusercontent.com/d/${id}=w${w}`;
+  const grid = document.getElementById("gallery-grid");
+  photos.forEach((id,i) => {
+    const a = document.createElement("a");
+    a.href = src(id,2000); a.dataset.i = i;
+    a.innerHTML = `<img src="${src(id,700)}" alt="Foto The Cads ${i+1}" loading="lazy">`;
+    a.addEventListener("click", e => { e.preventDefault(); openLb(i); });
+    grid.appendChild(a);
+  });
+
+  const lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img");
+  let cur = 0;
+  function openLb(i){ cur = (i + photos.length) % photos.length; lbImg.src = src(photos[cur],2000); lb.classList.add("on"); }
+  function closeLb(){ lb.classList.remove("on"); }
+  document.getElementById("lb-close").onclick = closeLb;
+  document.getElementById("lb-prev").onclick = () => openLb(cur-1);
+  document.getElementById("lb-next").onclick = () => openLb(cur+1);
+  lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", e => {
+    if (!lb.classList.contains("on")) return;
+    if (e.key === "Escape") closeLb();
+    if (e.key === "ArrowLeft") openLb(cur-1);
+    if (e.key === "ArrowRight") openLb(cur+1);
+  });
+
+  const nav = document.getElementById("nav");
+  addEventListener("scroll", () => nav.classList.toggle("solid", scrollY > 60));
+  const links = document.getElementById("links");
+  document.getElementById("burger").onclick = () => links.classList.toggle("open");
+  links.querySelectorAll("a").forEach(a => a.onclick = () => links.classList.remove("open"));
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
