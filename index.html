@@ -8,6 +8,7 @@
 <meta property="og:title" content="The Cads">
 <meta property="og:description" content="Profil, musik, galeri dan jadwal manggung The Cads.">
 <meta property="og:image" content="https://lh3.googleusercontent.com/d/1obArr0hYqcjh97pZeKq9jjARi_QeAzKj=w1200">
+<link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -38,8 +39,11 @@
   nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
     padding:18px 4vw;background:linear-gradient(var(--ink),transparent);transition:background .3s}
   nav.solid{background:rgba(7,8,11,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  .logo{font-family:"Anton";font-size:26px;letter-spacing:.04em;text-decoration:none}
-  .logo span{color:var(--volt)}
+  .logo{display:block;line-height:0}
+  .logo img{height:64px;width:auto;transition:height .3s,transform .3s;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
+  .logo:hover img{transform:rotate(-4deg) scale(1.05)}
+  nav.solid .logo img{height:48px}
+  @media (max-width:900px){.logo img{height:52px} nav.solid .logo img{height:42px}}
   .links{display:flex;gap:28px;list-style:none;font-size:13px;text-transform:uppercase;letter-spacing:.15em}
   .links a{text-decoration:none;opacity:.75}
   .links a:hover{opacity:1;color:var(--volt2)}
@@ -151,7 +155,7 @@
 <body>
 
 <nav id="nav">
-  <a href="#top" class="logo">THE CADS<span>.</span></a>
+  <a href="#top" class="logo"><img src="logo.png" alt="The Cads"></a>
   <button class="burger" id="burger" aria-label="Menu">MENU</button>
   <ul class="links" id="links">
     <li><a href="#about">Profil</a></li>
