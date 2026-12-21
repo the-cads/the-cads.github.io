@@ -67,26 +67,30 @@
 
   .marquee{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;background:var(--ink2)}
   .marquee div{display:inline-block;padding:14px 0;font-family:"Anton";font-size:22px;letter-spacing:.08em;animation:roll 28s linear infinite}
-  .marquee span{color:var(--volt);margin:0 22px}
+  .marquee span{color:var(--bone);opacity:.35;margin:0 22px}
+  .marquee b{font-weight:400}
+  .marquee .m1{color:var(--bone)}
+  .marquee .m2{color:#c55d22}
+  .marquee .m3{color:#2a1f14;-webkit-text-stroke:1.5px #c55d22}
   @keyframes roll{to{transform:translateX(-50%)}}
 
   section{padding:120px 0}
-  .head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:54px;flex-wrap:wrap}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px;flex-wrap:wrap}
   .head h2{font-size:clamp(54px,9vw,120px)}
   .head .num{font-family:"Anton";font-size:20px;color:var(--dim)}
 
   /* about */
-  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+  .about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
   .about-grid img{aspect-ratio:4/5;object-fit:cover;width:100%;filter:grayscale(.2) contrast(1.1);border:1px solid var(--line)}
   .about-grid .big{font-size:22px;line-height:1.5;margin-bottom:22px}
   .about-grid .big b{color:var(--volt2)}
-  .facts{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);margin-top:30px}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:30px}
   .facts div{padding:18px 0}
   .facts strong{display:block;font-family:"Anton";font-size:38px;color:var(--bone)}
   .facts small{color:var(--dim);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 
   /* members */
-  .members{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .members{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   .member{position:relative;overflow:hidden;background:var(--ink);border:1px solid var(--line)}
   .avatar{aspect-ratio:3/4;display:grid;place-items:end center;background:#1c222c;overflow:hidden}
   .avatar svg{width:78%;fill:#3a4352}
@@ -181,16 +185,13 @@
   <div class="wrap hero-text">
     <h1 class="display">The <em>Cads</em></h1>
     <div class="cta">
-      <a class="btn fill" href="#music">Dengarkan</a>
-      <a class="btn" href="#contact">Booking</a>
+      <a class="btn fill" href="#music">Hype us</a>
+      <a class="btn" href="#contact">Book</a>
     </div>
   </div>
 </header>
 
-<div class="marquee" aria-hidden="true"><div>
-  THE CADS<span>✦</span>LIVE LOUD<span>✦</span>@THE.CADSS<span>✦</span>THE CADS<span>✦</span>LIVE LOUD<span>✦</span>@THE.CADSS<span>✦</span>
-  THE CADS<span>✦</span>LIVE LOUD<span>✦</span>@THE.CADSS<span>✦</span>THE CADS<span>✦</span>LIVE LOUD<span>✦</span>@THE.CADSS<span>✦</span>
-</div></div>
+<div class="marquee" aria-hidden="true"><div><b class="m1">THE CADS</b><span>✦</span><b class="m2">THE CADS</b><span>✦</span><b class="m3">THE CADS</b><span>✦</span><b class="m1">THE CADS</b><span>✦</span><b class="m2">THE CADS</b><span>✦</span><b class="m3">THE CADS</b><span>✦</span><b class="m1">THE CADS</b><span>✦</span><b class="m2">THE CADS</b><span>✦</span><b class="m3">THE CADS</b><span>✦</span><b class="m1">THE CADS</b><span>✦</span><b class="m2">THE CADS</b><span>✦</span><b class="m3">THE CADS</b><span>✦</span><b class="m1">THE CADS</b><span>✦</span><b class="m2">THE CADS</b><span>✦</span><b class="m3">THE CADS</b><span>✦</span><b class="m1">THE CADS</b><span>✦</span><b class="m2">THE CADS</b><span>✦</span><b class="m3">THE CADS</b><span>✦</span></div></div>
 
 <!-- PROFIL -->
 <section id="about">
@@ -199,10 +200,12 @@
     <div class="about-grid">
       <div class="reveal">
         <!-- EDIT: tulis cerita band kalian di sini -->
-        <p class="big"><b>The Cads</b> adalah band kampus asal Medan yang lahir dari ruang latihan sempit, jam kuliah yang berantakan, dan keinginan untuk bikin suara yang jujur.</p>
+        <span class="tag">About us</span>
+        <p class="big" style="margin-top:12px"><b>The Cads</b> adalah...</p>
         <div class="facts">
-          <div><strong>05</strong><small>Personel</small></div>
+          <div><strong>04</strong><small>Personel</small></div>
           <div><strong>2026</strong><small>Terbentuk</small></div>
+          <div><strong>MDN</strong><small>Basecamp</small></div>
         </div>
       </div>
       <img class="reveal" src="https://lh3.googleusercontent.com/d/1qY0TXj4h7UX-h_6Avwl2zbW3vfJUCcpz=w1000" alt="The Cads" loading="lazy">
@@ -216,10 +219,6 @@
     <div class="head reveal"><h2 class="display">Anggota</h2></div>
     <!-- EDIT: isi peran tiap anggota (Vokal, Gitar, Bass, Drum, Keyboard) dan ganti fotonya kalau perlu -->
     <div class="members">
-      <div class="member reveal">
-        <div class="avatar"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="18"/><path d="M14 100c0-22 16-36 36-36s36 14 36 36z"/></svg></div>
-        <div class="cap"><div class="role">Peran</div><div class="handle">Nama</div></div>
-      </div>
       <div class="member reveal">
         <div class="avatar"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="18"/><path d="M14 100c0-22 16-36 36-36s36 14 36 36z"/></svg></div>
         <div class="cap"><div class="role">Peran</div><div class="handle">Nama</div></div>
@@ -322,13 +321,7 @@
 
 <script>
   // Foto galeri: ID file dari folder Google Drive (folder harus "siapa saja yang memiliki link")
-  const photos = [
-    "1atq5ZBMSNjj9P8Qtks9TbtHoBawselYT","1PTDBTusYzmK41EoEPFum_7HwsqZq9ioQ","16p1dlQ8DKgIut8hJaDa6QWhRAWmPhuDP",
-    "1w8XgZgeGo6OPSac74ZRvMnh5mPZVuM8x","1orGkxje81uvn4CRZoPXRyKtwzwnoERt0","1ewx_hvkRawYyZteqen1Y_2MYdGxocOao",
-    "1PKAzZepymmJxKQH6E8zE0CvZs06mHknG","1QF-YiRFPDZzN_WuBiFm-ee35dVNIMJHI","1B5FW9mDBwBmalrxvW9L0BAGSRmFDWh8J",
-    "1Lw38r6sLqaCpt4t8NW39eMktSg0GPufw","1NGDzbTGBhEUfY4oahjn3vSaRYssa5wHd","1evW9eHMoLg7aDqnp6C1Y1Iq4MEQWmXbb",
-    "1Guq31nrsGmzlhcdjFEzzsK5f63GT3kvh","1fPd5Dkd2bunppZ1uivKBBn3wZ4wXIIHm","1uGD4PaN-LuS4aTGJ6_77nB30x1T7aN82"
-  ];
+  const photos = ["1w8XgZgeGo6OPSac74ZRvMnh5mPZVuM8x","1E_IKg3fXl4LXNA66CHrex_2l37_YRXK6","1z9mZVcfwDDZBEgKTa2jMyxpNGGbejGpY","1atq5ZBMSNjj9P8Qtks9TbtHoBawselYT","1oak4P57O9rUkMV6Eyxre8Zy45C2vh6-W","1PIFhZCP1JLh5kN8zlDlIY_7FXUcYe_yc","1PKAzZepymmJxKQH6E8zE0CvZs06mHknG","16N_tMk4TLiZ0pWOZiyudmPXNmB_MhtQk","1QF-YiRFPDZzN_WuBiFm-ee35dVNIMJHI","1mBdfd-QX_KdkFBSvHgr9fiDeGu-WZZvB","1qY0TXj4h7UX-h_6Avwl2zbW3vfJUCcpz","1Bi2FMVJDT-t5KhzUsTxYCaO_pqs8CM-x","1zAwJdYuFASIBgHyTthcq_uEUd5WeSaT1","1obArr0hYqcjh97pZeKq9jjARi_QeAzKj","19t2FYz-gKfdLYB0IfyoDBDOlmU5D5MKU","1uGD4PaN-LuS4aTGJ6_77nB30x1T7aN82","1Xw_v2le9-ZRq4la0CB0MKxDryaY6w2QB","1juuRjyLYW7I0ARg8KOYfi0rk7STEzxY0","1Woa0XBF9Nt1NfMtSYSIpvSykUOumd-cF","1ewx_hvkRawYyZteqen1Y_2MYdGxocOao","1glN_j9vhKwkwMSvY5MbMjf-qNkqwFUrO","1BaDA6TKVGFUVD5dK6SW7TR-agOjTjLB8","1PTDBTusYzmK41EoEPFum_7HwsqZq9ioQ","1Guq31nrsGmzlhcdjFEzzsK5f63GT3kvh","1dgG7v1jNvDWqqqDLB8M29MLpKNnXwUzv","1QpBFGrCnQ6N9lyh9F4g-rfWF_NAN0qLz","1M20NNv-5RjLRGMtr95TNSVwxojAQ7gzm","128JedtQ-gJiSnOUH8VaYNW3hpZIu6XMU","1NGDzbTGBhEUfY4oahjn3vSaRYssa5wHd","1evW9eHMoLg7aDqnp6C1Y1Iq4MEQWmXbb","1BSuMkH5iCHfdgHW3D05CBZG_4jlbSBxK","1Y0oWxxLxneoHBHXnwnrciyPkKxbvgrwj","1Jgy74b4hrftz9u3cQl-6k_0nsE26LhAq","17gyg6vGlN4fK8fAG2rr5hVoG5IjegOYU"];
   const src = (id,w) => `https://lh3.googleusercontent.com/d/${id}=w${w}`;
   const grid = document.getElementById("gallery-grid");
   photos.forEach((id,i) => {
