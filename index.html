@@ -59,7 +59,7 @@
   .hero h1{font-size:clamp(88px,19vw,300px);margin-left:-.04em}
   .hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--bone)}
   .hero p{max-width:520px;margin-top:18px;color:var(--bone);opacity:.85}
-  .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
   .btn{display:inline-block;padding:13px 24px;font:700 13px "Space Mono";text-transform:uppercase;letter-spacing:.15em;
     text-decoration:none;border:1.5px solid var(--bone);transition:all .2s}
   .btn.fill{background:var(--volt);border-color:var(--volt)}
@@ -80,16 +80,16 @@
   .about-grid img{aspect-ratio:4/5;object-fit:cover;width:100%;filter:grayscale(.2) contrast(1.1);border:1px solid var(--line)}
   .about-grid .big{font-size:22px;line-height:1.5;margin-bottom:22px}
   .about-grid .big b{color:var(--volt2)}
-  .facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:30px}
+  .facts{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line);margin-top:30px}
   .facts div{padding:18px 0}
   .facts strong{display:block;font-family:"Anton";font-size:38px;color:var(--bone)}
   .facts small{color:var(--dim);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
 
   /* members */
   .members{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-  .member{position:relative;overflow:hidden;background:var(--ink2);border:1px solid var(--line);text-decoration:none}
-  .member img{aspect-ratio:3/4;object-fit:cover;width:100%;filter:grayscale(1) contrast(1.15);transition:filter .4s,transform .6s}
-  .member:hover img{filter:grayscale(0);transform:scale(1.04)}
+  .member{position:relative;overflow:hidden;background:var(--ink);border:1px solid var(--line)}
+  .avatar{aspect-ratio:3/4;display:grid;place-items:end center;background:#1c222c;overflow:hidden}
+  .avatar svg{width:78%;fill:#3a4352}
   .member .cap{padding:14px}
   .member .role{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--volt2)}
   .member .handle{font-family:"Anton";font-size:20px;letter-spacing:.02em;word-break:break-all}
@@ -99,12 +99,21 @@
   .embed{background:var(--ink2);border:1px solid var(--line);padding:22px}
   .embed iframe{width:100%;border:0;border-radius:6px}
   .placeholder{display:grid;place-items:center;text-align:center;min-height:240px;border:1.5px dashed var(--line);color:var(--dim);font-size:13px;padding:20px}
-  .placeholder b{display:block;font-family:"Anton";font-size:28px;color:var(--bone);letter-spacing:.04em;margin-bottom:6px}
+  .placeholder b{display:block;font-family:"Anton";font-size:44px;color:var(--bone);letter-spacing:.12em;text-transform:uppercase}
 
   /* gallery */
-  .gallery{columns:3 280px;column-gap:12px}
-  .gallery a{display:block;margin-bottom:12px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in}
-  .gallery img{width:100%;transition:transform .5s,filter .5s;filter:contrast(1.05)}
+  .gal-wrap{position:relative}
+  .gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--volt) var(--line)}
+  .gallery::-webkit-scrollbar{height:6px}
+  .gallery::-webkit-scrollbar-track{background:var(--line)}
+  .gallery::-webkit-scrollbar-thumb{background:var(--volt)}
+  .gallery a{flex:0 0 auto;scroll-snap-align:start;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;background:var(--ink)}
+  .gallery img{height:min(62vh,520px);width:auto;transition:transform .5s,filter .5s;filter:contrast(1.05)}
+  .gal-btn{position:absolute;top:calc(50% - 7px);transform:translateY(-50%);z-index:3;width:52px;height:52px;border:1.5px solid var(--bone);background:rgba(7,8,11,.75);color:var(--bone);font:700 20px "Space Mono";cursor:pointer;transition:background .2s}
+  .gal-btn:hover{background:var(--volt);border-color:var(--volt)}
+  .gal-btn.prev{left:-10px}
+  .gal-btn.next{right:-10px}
+  @media (max-width:900px){.gallery img{height:min(52vh,420px)} .gal-btn{width:42px;height:42px} .gal-btn.prev{left:4px} .gal-btn.next{right:4px}}
   .gallery a:hover img{transform:scale(1.03);filter:contrast(1.15) saturate(1.15)}
   .lightbox{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.94);display:none;place-items:center;padding:4vw}
   .lightbox.on{display:grid}
@@ -170,9 +179,7 @@
 <header class="hero" id="top">
   <img src="https://lh3.googleusercontent.com/d/1obArr0hYqcjh97pZeKq9jjARi_QeAzKj=w2000" alt="The Cads di balik pagar kawat">
   <div class="wrap hero-text">
-    <span class="tag">Band kampus · Medan</span>
     <h1 class="display">The <em>Cads</em></h1>
-    <p>Lima orang, satu panggung, volume penuh. <!-- EDIT: ganti dengan tagline band --></p>
     <div class="cta">
       <a class="btn fill" href="#music">Dengarkan</a>
       <a class="btn" href="#contact">Booking</a>
@@ -181,24 +188,21 @@
 </header>
 
 <div class="marquee" aria-hidden="true"><div>
-  THE CADS<span>✦</span>LIVE LOUD<span>✦</span>BAND KAMPUS<span>✦</span>@THE.CADSS<span>✦</span>THE CADS<span>✦</span>LIVE LOUD<span>✦</span>BAND KAMPUS<span>✦</span>@THE.CADSS<span>✦</span>
-  THE CADS<span>✦</span>LIVE LOUD<span>✦</span>BAND KAMPUS<span>✦</span>@THE.CADSS<span>✦</span>THE CADS<span>✦</span>LIVE LOUD<span>✦</span>BAND KAMPUS<span>✦</span>@THE.CADSS<span>✦</span>
+  THE CADS<span>✦</span>LIVE LOUD<span>✦</span>@THE.CADSS<span>✦</span>THE CADS<span>✦</span>LIVE LOUD<span>✦</span>@THE.CADSS<span>✦</span>
+  THE CADS<span>✦</span>LIVE LOUD<span>✦</span>@THE.CADSS<span>✦</span>THE CADS<span>✦</span>LIVE LOUD<span>✦</span>@THE.CADSS<span>✦</span>
 </div></div>
 
 <!-- PROFIL -->
 <section id="about">
   <div class="wrap">
-    <div class="head reveal"><h2 class="display">Profil</h2><span class="num">01</span></div>
+    <div class="head reveal"><h2 class="display">Profil</h2></div>
     <div class="about-grid">
       <div class="reveal">
-        <span class="tag">Siapa kami</span>
         <!-- EDIT: tulis cerita band kalian di sini -->
-        <p class="big" style="margin-top:14px"><b>The Cads</b> adalah band kampus asal Medan yang lahir dari ruang latihan sempit, jam kuliah yang berantakan, dan keinginan untuk bikin suara yang jujur.</p>
-        <p>Ceritakan di sini bagaimana band ini terbentuk, genre dan pengaruh musik kalian, serta apa yang membuat penampilan The Cads beda dari yang lain.</p>
+        <p class="big"><b>The Cads</b> adalah band kampus asal Medan yang lahir dari ruang latihan sempit, jam kuliah yang berantakan, dan keinginan untuk bikin suara yang jujur.</p>
         <div class="facts">
           <div><strong>05</strong><small>Personel</small></div>
-          <div><strong>20XX</strong><small>Terbentuk</small></div>
-          <div><strong>MDN</strong><small>Basecamp</small></div>
+          <div><strong>2026</strong><small>Terbentuk</small></div>
         </div>
       </div>
       <img class="reveal" src="https://lh3.googleusercontent.com/d/1qY0TXj4h7UX-h_6Avwl2zbW3vfJUCcpz=w1000" alt="The Cads" loading="lazy">
@@ -209,29 +213,29 @@
 <!-- ANGGOTA -->
 <section id="members" style="background:var(--ink2)">
   <div class="wrap">
-    <div class="head reveal"><h2 class="display">Anggota</h2><span class="num">02</span></div>
+    <div class="head reveal"><h2 class="display">Anggota</h2></div>
     <!-- EDIT: isi peran tiap anggota (Vokal, Gitar, Bass, Drum, Keyboard) dan ganti fotonya kalau perlu -->
     <div class="members">
-      <a class="member reveal" href="https://www.instagram.com/theedarkestnight/" target="_blank" rel="noopener">
-        <img src="https://lh3.googleusercontent.com/d/1x6Bd1tXMNS1AXbXj6DujPBSusF2TJKiw=w600" alt="" loading="lazy">
-        <div class="cap"><div class="role">Peran</div><div class="handle">@theedarkestnight</div></div>
-      </a>
-      <a class="member reveal" href="https://www.instagram.com/izzhmfdtl/" target="_blank" rel="noopener">
-        <img src="https://lh3.googleusercontent.com/d/1E_IKg3fXl4LXNA66CHrex_2l37_YRXK6=w600" alt="" loading="lazy">
-        <div class="cap"><div class="role">Peran</div><div class="handle">@izzhmfdtl</div></div>
-      </a>
-      <a class="member reveal" href="https://www.instagram.com/a1wsrhn/" target="_blank" rel="noopener">
-        <img src="https://lh3.googleusercontent.com/d/1z9mZVcfwDDZBEgKTa2jMyxpNGGbejGpY=w600" alt="" loading="lazy">
-        <div class="cap"><div class="role">Peran</div><div class="handle">@a1wsrhn</div></div>
-      </a>
-      <a class="member reveal" href="https://www.instagram.com/fernart21/" target="_blank" rel="noopener">
-        <img src="https://lh3.googleusercontent.com/d/19t2FYz-gKfdLYB0IfyoDBDOlmU5D5MKU=w600" alt="" loading="lazy">
-        <div class="cap"><div class="role">Peran</div><div class="handle">@fernart21</div></div>
-      </a>
-      <a class="member reveal" href="https://www.instagram.com/clrsabell/" target="_blank" rel="noopener">
-        <img src="https://lh3.googleusercontent.com/d/1sDwCONt6_iTClEQrv_H6CPGjJJ78F1u9=w600" alt="" loading="lazy">
-        <div class="cap"><div class="role">Peran</div><div class="handle">@clrsabell</div></div>
-      </a>
+      <div class="member reveal">
+        <div class="avatar"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="18"/><path d="M14 100c0-22 16-36 36-36s36 14 36 36z"/></svg></div>
+        <div class="cap"><div class="role">Peran</div><div class="handle">Nama</div></div>
+      </div>
+      <div class="member reveal">
+        <div class="avatar"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="18"/><path d="M14 100c0-22 16-36 36-36s36 14 36 36z"/></svg></div>
+        <div class="cap"><div class="role">Peran</div><div class="handle">Nama</div></div>
+      </div>
+      <div class="member reveal">
+        <div class="avatar"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="18"/><path d="M14 100c0-22 16-36 36-36s36 14 36 36z"/></svg></div>
+        <div class="cap"><div class="role">Peran</div><div class="handle">Nama</div></div>
+      </div>
+      <div class="member reveal">
+        <div class="avatar"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="18"/><path d="M14 100c0-22 16-36 36-36s36 14 36 36z"/></svg></div>
+        <div class="cap"><div class="role">Peran</div><div class="handle">Nama</div></div>
+      </div>
+      <div class="member reveal">
+        <div class="avatar"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="18"/><path d="M14 100c0-22 16-36 36-36s36 14 36 36z"/></svg></div>
+        <div class="cap"><div class="role">Peran</div><div class="handle">Nama</div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -239,19 +243,19 @@
 <!-- MUSIK -->
 <section id="music">
   <div class="wrap">
-    <div class="head reveal"><h2 class="display">Musik</h2><span class="num">03</span></div>
+    <div class="head reveal"><h2 class="display">Musik</h2></div>
     <div class="music">
       <div class="embed reveal">
         <span class="tag">Spotify</span>
         <!-- EDIT: hapus div placeholder ini dan tempel kode embed Spotify, contoh:
         <iframe src="https://open.spotify.com/embed/artist/ID_ARTIS" height="352" loading="lazy" allow="encrypted-media"></iframe> -->
-        <div class="placeholder" style="margin-top:14px"><div><b>Segera rilis</b>Tempel embed Spotify di sini</div></div>
+        <div class="placeholder" style="margin-top:14px"><b>Soon</b></div>
       </div>
       <div class="embed reveal">
         <span class="tag">YouTube / Live session</span>
         <!-- EDIT: ganti dengan embed YouTube, contoh:
         <iframe src="https://www.youtube.com/embed/ID_VIDEO" height="315" allowfullscreen loading="lazy"></iframe> -->
-        <div class="placeholder" style="margin-top:14px"><div><b>Live session</b>Tempel embed YouTube di sini</div></div>
+        <div class="placeholder" style="margin-top:14px"><b>Soon</b></div>
       </div>
     </div>
   </div>
@@ -260,15 +264,19 @@
 <!-- GALERI -->
 <section id="gallery" style="background:var(--ink2)">
   <div class="wrap">
-    <div class="head reveal"><h2 class="display">Galeri</h2><span class="num">04</span></div>
-    <div class="gallery" id="gallery-grid"></div>
+    <div class="head reveal"><h2 class="display">Galeri</h2></div>
+    <div class="gal-wrap">
+      <button class="gal-btn prev" id="gal-prev" aria-label="Sebelumnya">←</button>
+      <div class="gallery" id="gallery-grid"></div>
+      <button class="gal-btn next" id="gal-next" aria-label="Berikutnya">→</button>
+    </div>
   </div>
 </section>
 
 <!-- GIGS -->
 <section id="gigs">
   <div class="wrap">
-    <div class="head reveal"><h2 class="display">Gigs</h2><span class="num">05</span></div>
+    <div class="head reveal"><h2 class="display">Gigs</h2></div>
     <!-- EDIT: ganti tanggal, nama acara dan lokasi. Tambah class "past" untuk gig yang sudah lewat -->
     <div class="gig reveal">
       <div class="date">DD.MM<small>2027</small></div>
@@ -291,7 +299,7 @@
 <!-- KONTAK -->
 <section id="contact" class="contact">
   <div class="wrap">
-    <div class="head"><h2 class="display">Kontak</h2><span class="num" style="color:var(--ink)">06</span></div>
+    <div class="head"><h2 class="display">Kontak</h2></div>
     <div class="contact-grid">
       <p class="big">Mau The Cads main di acaramu? Hubungi kami.</p>
       <ul class="clist">
@@ -330,6 +338,11 @@
     a.addEventListener("click", e => { e.preventDefault(); openLb(i); });
     grid.appendChild(a);
   });
+
+  const gal = document.getElementById("gallery-grid");
+  const step = () => gal.clientWidth * 0.8;
+  document.getElementById("gal-prev").onclick = () => gal.scrollBy({left: -step()});
+  document.getElementById("gal-next").onclick = () => gal.scrollBy({left: step()});
 
   const lb = document.getElementById("lb"), lbImg = document.getElementById("lb-img");
   let cur = 0;
