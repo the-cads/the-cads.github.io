@@ -164,15 +164,19 @@
   .gig.past .status{border-color:var(--dim);color:var(--dim)}
 
   /* contact */
-  .contact{background:var(--volt);color:var(--ink)}
+  .contact{background:#c55d22;color:#2a1f14}
   .contact .head h2{color:var(--ink)}
   .contact .tag{color:var(--ink)}
   .contact-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:end}
   .contact-grid .big{font-family:"Anton";font-size:clamp(40px,6vw,76px);line-height:.95;text-transform:uppercase}
   .clist{list-style:none}
-  .clist li{border-top:1.5px solid var(--ink)}
+  .clist li{border-top:1.5px solid #2a1f14}
   .clist a{display:flex;justify-content:space-between;padding:18px 0;text-decoration:none;font-weight:700;letter-spacing:.06em}
   .clist a:hover{padding-left:10px;transition:padding .2s}
+  .outro{display:grid;place-items:center;padding:110px 0 90px;background:var(--ink)}
+  .outro img{width:min(300px,62vw);height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6));animation:bob 6s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-10px) rotate(-2deg)}}
+  @media (prefers-reduced-motion:reduce){.outro img{animation:none}}
   footer{padding:30px 0;font-size:12px;color:var(--dim);border-top:1px solid var(--line)}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
@@ -324,9 +328,8 @@
 <!-- KONTAK -->
 <section id="contact" class="contact">
   <div class="wrap">
-    <div class="head"><h2 class="display">Kontak</h2></div>
     <div class="contact-grid">
-      <p class="big">Mau The Cads main di acaramu? Hubungi kami.</p>
+      <p class="big">If you really wanted us to drag you up the rhyme, hit these boam.</p>
       <ul class="clist">
         <li><a href="https://wa.me/6283100237676" target="_blank" rel="noopener"><span>WhatsApp booking</span><span>↗</span></a></li>
         <li><a href="https://www.instagram.com/l.frhna/" target="_blank" rel="noopener"><span>Contact person · @l.frhna</span><span>↗</span></a></li>
@@ -334,6 +337,10 @@
       </ul>
     </div>
   </div>
+</section>
+
+<section class="outro" aria-label="Logo The Cads">
+  <img src="logo-big.png" alt="Logo The Cads" loading="lazy">
 </section>
 
 <footer><div class="wrap"><span>© <span id="yr"></span> The Cads</span><span>Made loud in Medan</span></div></footer>
