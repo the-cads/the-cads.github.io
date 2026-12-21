@@ -38,7 +38,11 @@
   nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
     padding:18px 4vw;background:linear-gradient(var(--ink),transparent);transition:background .3s}
   nav.solid{background:rgba(7,8,11,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  .logo{display:block;line-height:0}
+  .logo{display:block;line-height:0;position:relative;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  body.at-end .logo{transform:translateX(var(--dx,0px))}
+  .logo-hint{position:absolute;left:50%;top:100%;transform:translate(-50%,8px);white-space:nowrap;font:700 11px "Space Mono",monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--bone);line-height:1.4;opacity:0;pointer-events:none;transition:opacity .4s}
+  body.at-end .logo-hint{opacity:1;transition-delay:.6s;animation:hint 1.6s ease-in-out infinite}
+  @keyframes hint{50%{transform:translate(-50%,13px)}}
   .logo img{height:64px;width:auto;transition:height .3s,transform .3s;filter:drop-shadow(0 4px 12px rgba(0,0,0,.5))}
   .logo:hover img{transform:rotate(-4deg) scale(1.05)}
   nav.solid .logo img{height:48px}
@@ -200,7 +204,7 @@
 <body>
 
 <nav id="nav">
-  <a href="#top" class="logo"><img src="logo.png" alt="The Cads"></a>
+  <a href="#top" class="logo"><img src="logo.png" alt="The Cads"><span class="logo-hint">tap the logo ↓</span></a>
   <button class="burger" id="burger" aria-label="Menu">MENU</button>
   <ul class="links" id="links">
     <li><a href="#about">Profil</a></li>
@@ -409,6 +413,12 @@
       anim.onfinish = () => el.remove();
     }
   });
+
+  const logoA = document.querySelector(".logo");
+  const setDx = () => logoA.style.setProperty("--dx", (innerWidth / 2 - (logoA.offsetLeft + logoA.offsetWidth / 2)) + "px");
+  new IntersectionObserver(es => { if (es[0].isIntersecting) setDx(); document.body.classList.toggle("at-end", es[0].isIntersecting); }, { threshold: .6 }).observe(document.querySelector(".outro"));
+  addEventListener("resize", setDx);
+  logoA.addEventListener("click", e => { if (document.body.classList.contains("at-end")) { e.preventDefault(); ob.click(); } });
 
   const nav = document.getElementById("nav");
   addEventListener("scroll", () => nav.classList.toggle("solid", scrollY > 60));
