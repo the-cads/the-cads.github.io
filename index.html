@@ -416,9 +416,10 @@
 
   const logoA = document.querySelector(".logo");
   const setDx = () => logoA.style.setProperty("--dx", (innerWidth / 2 - (logoA.offsetLeft + logoA.offsetWidth / 2)) + "px");
-  new IntersectionObserver(es => { if (es[0].isIntersecting) setDx(); document.body.classList.toggle("at-end", es[0].isIntersecting); }, { threshold: .6 }).observe(document.querySelector(".outro"));
+  const hint = logoA.querySelector(".logo-hint"); let tapped = false;
+  new IntersectionObserver(es => { const on = es[0].isIntersecting; if (on) setDx(); else { tapped = false; hint.textContent = "tap the logo ↓"; } document.body.classList.toggle("at-end", on); }, { threshold: .6 }).observe(document.querySelector(".outro"));
   addEventListener("resize", setDx);
-  logoA.addEventListener("click", e => { if (document.body.classList.contains("at-end")) { e.preventDefault(); ob.click(); } });
+  logoA.addEventListener("click", e => { if (document.body.classList.contains("at-end") && !tapped) { e.preventDefault(); tapped = true; hint.textContent = "tap again ↑"; ob.click(); } });
 
   const nav = document.getElementById("nav");
   addEventListener("scroll", () => nav.classList.toggle("solid", scrollY > 60));
